@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Feedback Form</title>
+    <style>
+        /* CSS for a professional layout */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+        h2 { text-align: center; color: #333; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box; /* Ensures padding doesn't affect width */
+        }
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-submit { background-color: #28a745; color: white; }
+        .btn-submit:hover { background-color: #218838; }
+        .btn-reset { background-color: #dc3545; color: white; }
+        .btn-reset:hover { background-color: #c82333; }
+        small { color: #888; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Feedback Form</h2>
+    <form id="feedbackForm" onsubmit="return validateForm(event)">
+        
+        <!-- Full Name -->
+        <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="Enter alphabetical characters only">
+        </div>
+
+        <!-- Email Address -->
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="text" id="email" placeholder="user@example.com">
+        </div>
+
+        <!-- Phone Number -->
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="text" id="phone" placeholder="10-digit mobile number">
+        </div>
+
+        <!-- Feedback Category -->
+        <div class="form-group">
+            <label for="category">Feedback Category</label>
+            <select id="category">
+                <option value="">-- Select a Category --</option>
+                <option value="Complaint">Complaint</option>
+                <option value="Suggestion">Suggestion</option>
+                <option value="Compliment">Compliment</option>
+            </select>
+        </div>
+
+        <!-- Message -->
+        <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" maxlength="500" placeholder="Type your feedback here..."></textarea>
+            <small>Max 500 characters.</small>
+        </div>
+
+        <!-- Profile Picture (Optional) -->
+        <div class="form-group">
+            <label for="profilePic">Upload Profile Picture (Optional)</label>
+            <input type="file" id="profilePic" accept=".jpg, .jpeg, .png">
+        </div>
+
+        <!-- Buttons -->
+        <div class="buttons">
+            <button type="submit" class="btn-submit">Submit</button>
+            <button type="reset" class="btn-reset">Reset</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    function validateForm(event) {
+        // Prevent actual form submission initially to check logic
+        event.preventDefault();
+
+        // Get form elements
+        const fullName = document.getElementById('fullName').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const category = document.getElementById('category').value;
+        const message = document.getElementById('message').value.trim();
+
+        // Regular Expressions
+        const nameRegex = /^[A-Za-z\s]+$/;
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const phoneRegex = /^\d{10}$/;
+
+        let isValid = true;
+
+        // Validation Checks
+        if (!nameRegex.test(fullName)) {
+            isValid = false;
+        }
+        
+        if (!emailRegex.test(email)) {
+            isValid = false;
+        }
+
+        if (!phoneRegex.test(phone)) {
+            isValid = false;
+        }
+
+        if (category === "") {
+            isValid = false;
+        }
+
+        if (message === "" || message.length > 500) {
+            isValid = false;
+        }
+
+        // Final Logic
+        if (isValid) {
+            alert("Submission successful");
+            document.getElementById("feedbackForm").submit(); // Manually submit after success
+            return true;
+        } else {
+            alert("Submission failed");
+            return false;
+        }
+    }
+</script>
+
+</body>
+</html>
